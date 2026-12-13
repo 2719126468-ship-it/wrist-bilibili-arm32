@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 补全原工程引用但缺失的自定义属性，避免 AAPT 链接失败 -->
+    <attr name="colorLayerBackground" format="color" />
+    <attr name="colorMenuIconBackground" format="color" />
+</resources>
