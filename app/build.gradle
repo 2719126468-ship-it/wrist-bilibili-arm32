@@ -13,7 +13,6 @@ android {
         ndk {
             abiFilters 'armeabi-v7a'
         }
-        javaCompileOptions { annotationProcessorOptions { includeCompileClasspath = true } }
     }
     kotlinOptions { jvmTarget = '1.8' }
     compileOptions {
