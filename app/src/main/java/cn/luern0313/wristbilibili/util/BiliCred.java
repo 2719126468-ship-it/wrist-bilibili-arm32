@@ -11,7 +11,7 @@ public final class BiliCred {
     // 完整的 Web Cookie（含 SESSDATA 登录态），用于 api.bilibili.com 全部 Web 接口
     public static final String COOKIE = String.join("; ",
         "b_lsid=EF07593E_1A26E80B0C0",
-        "bmg_af_sc={"none":{"on":1,"def":"i2.hdslb.com"},"sgp":{"on":1,"def":"i2-sgp.hdslb.com"}}",
+        "bmg_af_sc={\"none\":{\"on\":1,\"def\":\"i2.hdslb.com\"},\"sgp\":{\"on\":1,\"def\":\"i2-sgp.hdslb.com\"}}",
         "buvid4=EB8E22B7-E302-7EE5-5FEA-3FDD416BCCCE65090-126121316-5TGuEUFwsO2tEzVsBPwAfA%3D%3D",
         "bmg_src_def_domain=i2.hdslb.com",
         "buvid3=E88673F2-0A52-B85F-F17E-1F76E59623AE58256infoc",
