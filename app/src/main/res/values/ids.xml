@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="circle_button_img" type="id" />
+    <item name="circle_button_progress_img" type="id" />
+    <item name="circle_button_progress_img_bg" type="id" />
+    <item name="circle_button_progress_progress" type="id" />
+    <item name="circle_button_progress_text" type="id" />
+    <item name="circle_button_text" type="id" />
+    <item name="dy_nologin" type="id" />
+    <item name="dy_nonthing" type="id" />
+    <item name="dy_noweb" type="id" />
+    <item name="fme_exception" type="id" />
+    <item name="logs_nologin" type="id" />
+    <item name="rk_noweb" type="id" />
+    <item name="rk_pu_date" type="id" />
+    <item name="rk_pu_date_click" type="id" />
+    <item name="rk_pu_date_date" type="id" />
+    <item name="text1" type="id" />
+    <item name="wid_dy_send" type="id" />
+    <item name="wid_dy_title_title" type="id" />
+</resources>

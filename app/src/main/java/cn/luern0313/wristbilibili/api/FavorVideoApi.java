@@ -43,11 +43,11 @@ public class FavorVideoApi
         String arg = "vmid=" + mid + "&ps=30&fid=" + fid + "&tid=0&keyword=&pn=" + page + "&order=fav_time";
         LsonObject result = LsonUtil.parseAsObject(NetWorkUtil.get(url + "?" + arg, webHeaders).body().string());
         ArrayList<ListVideoModel> arrayList = new ArrayList<>();
-        if(result.getAsInt("code", -1) == 0)
+        if(result.getInt("code", -1) == 0)
         {
-            LsonArray videoArray = result.getAsJsonObject("data").getAsJsonArray("archives");
+            LsonArray videoArray = result.getJsonObject("data").getJsonArray("archives");
             for(int i = 0; i < videoArray.size(); i++)
-                arrayList.add(LsonUtil.fromJson(videoArray.getAsJsonObject(i), ListVideoModel.class));
+                arrayList.add(LsonUtil.fromJson(videoArray.getJsonObject(i), ListVideoModel.class));
         }
         return arrayList;
     }

@@ -70,8 +70,8 @@ public class BaseActivity extends AppCompatActivity implements cn.luern0313.wris
         }
     }
 
-    @Override public void hideTitle() { }
-    @Override public void showTitle() { }
+    @Override public boolean hideTitle() { return true; }
+    @Override public boolean showTitle() { return true; }
 
     public boolean isRound()
     {

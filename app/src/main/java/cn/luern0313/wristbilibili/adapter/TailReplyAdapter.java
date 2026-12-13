@@ -185,7 +185,7 @@ public class TailReplyAdapter extends ReplyAdapter
             viewHolder.reply_text.updateForRecyclerView(text, replyWidth, replyModel.isTextExpend() ?
                     ExpandableTextView.STATE_EXPAND : ExpandableTextView.STATE_SHRINK);
 
-            viewHolder.reply_text.setOnTouchListener(viewHolder.reply_text.new LinkTouchMovementMethod());
+            viewHolder.reply_text.setMovementMethod(viewHolder.reply_text.new LinkTouchMovementMethod());
             viewHolder.reply_text.setFocusable(false);
             viewHolder.reply_text.setClickable(false);
             viewHolder.reply_text.setLongClickable(false);

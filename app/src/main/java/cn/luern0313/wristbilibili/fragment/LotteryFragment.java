@@ -143,7 +143,7 @@ public class LotteryFragment extends Fragment
             ((TextView) lotteryHeaderView.findViewById(R.id.lottery_card_time)).setText(DataProcessUtil.getFriendlyTime(lotteryModel.getDescModel().getTime()));
             lotteryHeaderExpandableTextView.setOrigText(lotteryModel.getDescModel().getDynamicText());
 
-            lotteryHeaderExpandableTextView.setOnTouchListener(lotteryHeaderExpandableTextView.new LinkTouchMovementMethod());
+            lotteryHeaderExpandableTextView.setMovementMethod(lotteryHeaderExpandableTextView.new LinkTouchMovementMethod());
 
             lotteryHeaderView.findViewById(R.id.lottery_card_off_1).setVisibility(View.GONE);
             lotteryHeaderView.findViewById(R.id.lottery_card_off_2).setVisibility(View.GONE);

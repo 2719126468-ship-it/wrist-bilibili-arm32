@@ -19,7 +19,7 @@ public class TitleView extends FrameLayout
     public static final int MODE_MENU = 1;
     public static final int MODE_VIEWPAGER = 2;
 
-    public interface TitleViewListener { void hideTitle(); void showTitle(); }
+    public interface TitleViewListener { boolean hideTitle(); boolean showTitle(); }
 
     private TextView titleText;
     private View titleLayout;

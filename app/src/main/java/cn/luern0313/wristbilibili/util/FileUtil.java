@@ -12,6 +12,16 @@ import java.io.InputStreamReader;
 
 public class FileUtil
 {
+    public static String fileReader(java.io.InputStream in) throws IOException
+    {
+        java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+        byte[] buf = new byte[4096];
+        int len;
+        while ((len = in.read(buf)) != -1) out.write(buf, 0, len);
+        in.close();
+        return out.toString("UTF-8");
+    }
+
     public static String fileReader(File file) throws IOException
     {
         BufferedReader bReader = new BufferedReader(

@@ -40,13 +40,13 @@ public class RecommendApi
                 ConfInfoApi.getConf("platform") + "&pull=" + (isPull ? "true" : "false") + "&qn=32&style=1&ts=" + (int) (System.currentTimeMillis() / 1000);
         String sign = ConfInfoApi.calc_sign(temp_per, ConfInfoApi.getConf("app_secret"));
         LsonObject result = LsonUtil.parseAsObject(NetWorkUtil.get(url + "?" + temp_per + "&sign=" + sign, appHeaders).body().string());
-        if(result.getAsInt("code", -1) == 0)
+        if(result.getInt("code", -1) == 0)
         {
-            LsonArray list = result.getAsJsonObject("data").getAsJsonArray("items");
+            LsonArray list = result.getJsonObject("data").getJsonArray("items");
             for (int i = 0; i < list.size(); i++)
             {
-                LsonObject recommend = list.getAsJsonObject(i);
-                if(recommend.getAsString("card_type").contains("small_cover") && recommend.getAsString("card_goto").equals("av"))
+                LsonObject recommend = list.getJsonObject(i);
+                if(recommend.getString("card_type").contains("small_cover") && recommend.getString("card_goto").equals("av"))
                     recommendModelArrayList.add(LsonUtil.fromJson(recommend, RecommendModel.class));
             }
         }

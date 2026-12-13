@@ -42,11 +42,11 @@ public class FavorOtherApi
         String arg = "ps=16&pn=" + page;
         LsonObject result = LsonUtil.parseAsObject(NetWorkUtil.get(url + "?" + arg, webHeaders).body().string());
         ArrayList<ListArticleModel> arrayList = new ArrayList<>();
-        if(result.getAsInt("code", -1) == 0)
+        if(result.getInt("code", -1) == 0)
         {
-            LsonArray v = result.getAsJsonObject("data").getAsJsonArray("favorites");
+            LsonArray v = result.getJsonObject("data").getJsonArray("favorites");
             for(int i = 0; i < v.size(); i++)
-                arrayList.add(LsonUtil.fromJson(v.getAsJsonObject(i), ListArticleModel.class));
+                arrayList.add(LsonUtil.fromJson(v.getJsonObject(i), ListArticleModel.class));
             return arrayList;
         }
         return null;
@@ -57,7 +57,7 @@ public class FavorOtherApi
         String url = "https://api.bilibili.com/x/article/favorites/del";
         String per = "id=" + id + "&csrf=" + csrf;
         LsonObject result = LsonUtil.parseAsObject(NetWorkUtil.post(url, per, webHeaders).body().string());
-        if(result.getAsInt("code", -1) == 0)
+        if(result.getInt("code", -1) == 0)
             return "";
         return ctx.getString(R.string.main_error_unknown);
     }

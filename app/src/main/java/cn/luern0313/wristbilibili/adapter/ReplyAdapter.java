@@ -210,7 +210,7 @@ public class ReplyAdapter extends BaseAdapter
             viewHolder.reply_text.updateForRecyclerView(text, replyWidth, replyModel.isTextExpend() ?
                     ExpandableTextView.STATE_EXPAND : ExpandableTextView.STATE_SHRINK);
 
-            viewHolder.reply_text.setOnTouchListener(viewHolder.reply_text.new LinkTouchMovementMethod());
+            viewHolder.reply_text.setMovementMethod(viewHolder.reply_text.new LinkTouchMovementMethod());
             viewHolder.reply_text.setFocusable(false);
             viewHolder.reply_text.setClickable(false);
             viewHolder.reply_text.setLongClickable(false);
@@ -250,9 +250,9 @@ public class ReplyAdapter extends BaseAdapter
                 else
                     viewHolder.reply_reply_show_show.setVisibility(View.GONE);
 
-                viewHolder.reply_reply_show_1.setOnTouchListener(viewHolder.reply_text.new LinkTouchMovementMethod());
-                viewHolder.reply_reply_show_2.setOnTouchListener(viewHolder.reply_text.new LinkTouchMovementMethod());
-                viewHolder.reply_reply_show_3.setOnTouchListener(viewHolder.reply_text.new LinkTouchMovementMethod());
+                viewHolder.reply_reply_show_1.setMovementMethod(viewHolder.reply_text.new LinkTouchMovementMethod());
+                viewHolder.reply_reply_show_2.setMovementMethod(viewHolder.reply_text.new LinkTouchMovementMethod());
+                viewHolder.reply_reply_show_3.setMovementMethod(viewHolder.reply_text.new LinkTouchMovementMethod());
                 viewHolder.reply_reply_show_1.setOnClickListener(onViewClick(position));
                 viewHolder.reply_reply_show_2.setOnClickListener(onViewClick(position));
                 viewHolder.reply_reply_show_3.setOnClickListener(onViewClick(position));

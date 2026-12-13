@@ -141,24 +141,24 @@ public class ArticleModel implements Serializable
                 for(String tagid : tagids)
                 {
                     if(type.indexOf("video") == 0)
-                        articleCardModelList.add(LsonUtil.fromJson(card.getAsJsonObject("av" + tagid), ArticleCardModel.ArticleCardVideoCardModel.class, "av" + tagid));
+                        articleCardModelList.add(LsonUtil.fromJson(card.getJsonObject("av" + tagid), ArticleCardModel.ArticleCardVideoCardModel.class, "av" + tagid));
                     else if(type.indexOf("article") == 0)
-                        articleCardModelList.add(LsonUtil.fromJson(card.getAsJsonObject("cv" + tagid), ArticleCardModel.ArticleArticleCardCardModel.class, "cv" + tagid));
+                        articleCardModelList.add(LsonUtil.fromJson(card.getJsonObject("cv" + tagid), ArticleCardModel.ArticleArticleCardCardModel.class, "cv" + tagid));
                     else if(type.indexOf("fanju") == 0)
-                        articleCardModelList.add(LsonUtil.fromJson(card.getAsJsonObject(tagid), ArticleCardModel.ArticleCardBangumiCardModel.class, tagid));
+                        articleCardModelList.add(LsonUtil.fromJson(card.getJsonObject(tagid), ArticleCardModel.ArticleCardBangumiCardModel.class, tagid));
                     else if(type.indexOf("music") == 0)
-                        articleCardModelList.add(LsonUtil.fromJson(card.getAsJsonObject(tagid), ArticleCardModel.ArticleCardMusicCardModel.class, tagid));
+                        articleCardModelList.add(LsonUtil.fromJson(card.getJsonObject(tagid), ArticleCardModel.ArticleCardMusicCardModel.class, tagid));
                     else if(type.indexOf("shop") == 0)
                     {
                         if(tagid.indexOf("pw") == 0)
-                            articleCardModelList.add(LsonUtil.fromJson(card.getAsJsonObject(tagid), ArticleCardModel.ArticleCardTicketCardModel.class, tagid));
+                            articleCardModelList.add(LsonUtil.fromJson(card.getJsonObject(tagid), ArticleCardModel.ArticleCardTicketCardModel.class, tagid));
                         if(tagid.indexOf("sp") == 0)
-                            articleCardModelList.add(LsonUtil.fromJson(card.getAsJsonObject(tagid), ArticleCardModel.ArticleCardShopCardModel.class, tagid));
+                            articleCardModelList.add(LsonUtil.fromJson(card.getJsonObject(tagid), ArticleCardModel.ArticleCardShopCardModel.class, tagid));
                     }
                     else if(type.indexOf("caricature") == 0)
-                        articleCardModelList.add(LsonUtil.fromJson(card.getAsJsonObject("mc" + tagid), ArticleCardModel.ArticleCardContainerCardModel.class, "mc" + tagid));
+                        articleCardModelList.add(LsonUtil.fromJson(card.getJsonObject("mc" + tagid), ArticleCardModel.ArticleCardContainerCardModel.class, "mc" + tagid));
                     else if(type.indexOf("live") == 0)
-                        articleCardModelList.add(LsonUtil.fromJson(card.getAsJsonObject("lv" + tagid), ArticleCardModel.ArticleCardLiveCardModel.class, "lv" + tagid));
+                        articleCardModelList.add(LsonUtil.fromJson(card.getJsonObject("lv" + tagid), ArticleCardModel.ArticleCardLiveCardModel.class, "lv" + tagid));
                 }
             }
             else

@@ -84,10 +84,10 @@ public class UserModel implements Serializable
         userTab.add(new ArrayList<String>(){{add("home"); add("主页");}});
         for (int i = 0; i < tab.size(); i++)
         {
-            LsonObject t = tab.getAsJsonObject(i);
-            final String p = t.getAsString("param");
-            final String ti = t.getAsString("title");
-            if(DataProcessUtil.getPositionInList(user_support_tab, t.getAsString("param")) > -1)
+            LsonObject t = tab.getJsonObject(i);
+            final String p = t.getString("param");
+            final String ti = t.getString("title");
+            if(DataProcessUtil.getPositionInList(user_support_tab, t.getString("param")) > -1)
             {
                 userTab.add(new ArrayList<String>(){{add(p); add(ti);}});
                 if(p.equals("bangumi"))

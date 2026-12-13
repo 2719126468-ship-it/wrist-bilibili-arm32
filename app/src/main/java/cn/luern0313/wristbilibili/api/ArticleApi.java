@@ -67,14 +67,14 @@ public class ArticleApi
         }
 
         String cardUrl = "https://api.bilibili.com/x/article/cards?ids=" + DataProcessUtil.joinArrayList(perList, ",");
-        LsonObject card = LsonUtil.parseAsObject(NetWorkUtil.get(cardUrl, webHeaders).body().string()).getAsJsonObject("data");
+        LsonObject card = LsonUtil.parseAsObject(NetWorkUtil.get(cardUrl, webHeaders).body().string()).getJsonObject("data");
 
         LsonObject article = new LsonObject();
         String infoUrl = "https://api.bilibili.com/x/article/viewinfo?id=" + article_id;
-        article.put("article", LsonUtil.parseAsObject(NetWorkUtil.get(infoUrl, webHeaders).body().string()).getAsJsonObject("data"));
+        article.put("article", LsonUtil.parseAsObject(NetWorkUtil.get(infoUrl, webHeaders).body().string()).getJsonObject("data"));
 
         String upUrl = "https://api.bilibili.com/x/article/more?aid=" + article_id;
-        article.put("more", LsonUtil.parseAsObject(NetWorkUtil.get(upUrl, webHeaders).body().string()).getAsJsonObject("data"));
+        article.put("more", LsonUtil.parseAsObject(NetWorkUtil.get(upUrl, webHeaders).body().string()).getJsonObject("data"));
         articleModel = LsonUtil.packFromJson(article, new ArticleModel(article_id, document, card));
         return articleModel;
     }
@@ -84,7 +84,7 @@ public class ArticleApi
         String url = "https://api.bilibili.com/x/article/like";
         String per = "id=" + article_id + "&type=" + mode + "&csrf=" + csrf;
         LsonObject result = LsonUtil.parseAsObject(NetWorkUtil.post(url, per, webHeaders).body().string());
-        if(result.getAsInt("code") == 0)
+        if(result.getInt("code") == 0)
             return "";
         return MyApplication.getContext().getString(R.string.main_error_unknown);
     }
@@ -96,7 +96,7 @@ public class ArticleApi
             String url = "https://api.bilibili.com/x/web-interface/coin/add";
             String per = "aid=" + article_id + "&multiply=1&upid=" + articleModel.getUpMid() + "&avtype=2&csrf=" + csrf;
             LsonObject result = LsonUtil.parseAsObject(NetWorkUtil.post(url, per, webHeaders).body().string());
-            if(result.getAsInt("code") == 0)
+            if(result.getInt("code") == 0)
                 return "";
         }
         catch (RuntimeException ignore)
@@ -112,10 +112,10 @@ public class ArticleApi
             String url = mode == 1 ? "https://api.bilibili.com/x/article/favorites/add" : "https://api.bilibili.com/x/article/favorites/del";
             String per = "id=" + article_id + "&csrf=" + csrf;
             LsonObject result = LsonUtil.parseAsObject(NetWorkUtil.post(url, per, webHeaders).body().string());
-            if(result.getAsInt("code") == 0)
+            if(result.getInt("code") == 0)
                 return "";
             else
-                return result.getAsString("message");
+                return result.getString("message");
         }
         catch (RuntimeException ignored)
         {
@@ -130,7 +130,7 @@ public class ArticleApi
             String url = "https://api.vc.bilibili.com/dynamic_repost/v1/dynamic_repost/share";
             String per = "csrf_token=" + csrf + "&platform=pc&type=64&uid=&share_uid=" + mid + "&content=" + URLEncoder.encode(text, "UTF-8") + "&repost_code=20000&rid=" + articleModel.getId();
             LsonObject result = LsonUtil.parseAsObject(NetWorkUtil.post(url, per, webHeaders).body().string());
-            if(result.getAsInt("code") == 0)
+            if(result.getInt("code") == 0)
                 return "";
         }
         catch(RuntimeException ignore)
@@ -146,7 +146,7 @@ public class ArticleApi
             String url = "https://api.bilibili.com/x/relation/modify";
             String per = "fid=" + articleModel.getUpMid() + "&act=1&re_src=115&jsonp=jsonp&csrf=" + csrf;
             LsonObject result = LsonUtil.parseAsObject(NetWorkUtil.post(url, per, webHeaders).body().string());
-            if(result.getAsInt("code") == 0)
+            if(result.getInt("code") == 0)
                 return "";
         }
         catch (RuntimeException ignored)

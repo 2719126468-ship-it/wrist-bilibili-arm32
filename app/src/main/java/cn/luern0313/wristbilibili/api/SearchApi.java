@@ -74,21 +74,21 @@ public class SearchApi
             String url = "https://api.bilibili.com/x/web-interface/search/all/v2";
             String per = "context=&page=" + page + "&order=&keyword=" + URLEncoder.encode(keyword, "UTF-8") + "&duration=&tids_1=&tids_2=&__refresh__=true&highlight=1&single_column=0";
             String result = NetWorkUtil.get(url + "?" + per, webHeaders).body().string();
-            LsonArray resultArray = LsonUtil.parseAsObject(result).getAsJsonObject("data").getAsJsonArray("result");
+            LsonArray resultArray = LsonUtil.parseAsObject(result).getJsonObject("data").getJsonArray("result");
             ArrayList<SearchModel.SearchBaseModel> searchResult = new ArrayList<>();
             for(int i = 0; i < resultArray.size(); i++)
             {
-                LsonObject all_search = resultArray.getAsJsonObject(i);
-                LsonArray search = all_search.getAsJsonArray("data");
-                if((all_search.getAsString("result_type").equals("media_bangumi") || all_search.getAsString("result_type").equals("media_ft")) && page == 1)
+                LsonObject all_search = resultArray.getJsonObject(i);
+                LsonArray search = all_search.getJsonArray("data");
+                if((all_search.getString("result_type").equals("media_bangumi") || all_search.getString("result_type").equals("media_ft")) && page == 1)
                     for(int j = 0; j < search.size(); j++)
-                        searchResult.add(LsonUtil.fromJson(search.getAsJsonObject(j), SearchModel.SearchBangumiModel.class));
-                else if(all_search.getAsString("result_type").equals("bili_user") && page == 1)
+                        searchResult.add(LsonUtil.fromJson(search.getJsonObject(j), SearchModel.SearchBangumiModel.class));
+                else if(all_search.getString("result_type").equals("bili_user") && page == 1)
                     for(int j = 0; j < search.size(); j++)
-                        searchResult.add(LsonUtil.fromJson(search.getAsJsonObject(j), SearchModel.SearchUserModel.class));
-                else if(all_search.getAsString("result_type").equals("video"))
+                        searchResult.add(LsonUtil.fromJson(search.getJsonObject(j), SearchModel.SearchUserModel.class));
+                else if(all_search.getString("result_type").equals("video"))
                     for(int j = 0; j < search.size(); j++)
-                        searchResult.add(LsonUtil.fromJson(search.getAsJsonObject(j), SearchModel.SearchVideoModel.class));
+                        searchResult.add(LsonUtil.fromJson(search.getJsonObject(j), SearchModel.SearchVideoModel.class));
             }
             return searchResult;
         }
