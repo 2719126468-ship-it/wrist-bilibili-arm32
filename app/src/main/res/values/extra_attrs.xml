@@ -4,6 +4,8 @@
     <attr name="colorLayerBackground" format="color" />
     <attr name="colorMenuIconBackground" format="color" />
     <attr name="colorBackground" format="color" />
+    <attr name="colorTitleGrey" format="color" />
+    <attr name="colorCardViewBackground" format="color" />
 
     <!-- 自定义 View 属性 -->
     <attr name="show_loading" format="boolean" />
@@ -11,6 +13,7 @@
     <attr name="drag_enabled" format="boolean" />
     <attr name="drag_start_mode" format="enum">
         <enum name="on_down" value="0" />
+        <enum name="onLongPress" value="1" />
         <enum name="on_long_press" value="1" />
         <enum name="on_touch_down" value="2" />
     </attr>
