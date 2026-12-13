@@ -66,6 +66,7 @@ dependencies {
     implementation 'com.squareup.okhttp3:okhttp:3.11.0'
     implementation 'com.google.zxing:core:3.4.0'
     implementation 'de.hdodenhof:circleimageview:2.2.0'
+    implementation 'com.makeramen:roundedimageview:2.3.0'
     implementation 'cn.carbs.android:ExpandableTextView:1.0.3'
     // WaveSwipeRefreshLayout 源码已内置（同包名同 API），解决 jcenter 仓库下线
     implementation 'org.jsoup:jsoup:1.11.3'

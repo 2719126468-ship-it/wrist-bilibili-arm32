@@ -15,7 +15,7 @@ import cn.luern0313.wristbilibili.util.ThemeUtil;
 /**
  * 所有需要自动切换主题的Activity都要继承这个类
  */
-public class BaseActivity extends AppCompatActivity
+public class BaseActivity extends AppCompatActivity implements cn.luern0313.wristbilibili.widget.TitleView.TitleViewListener
 {
     ActivityChangeListener listener;
     ThemeUtil.Theme currentTheme;
@@ -69,6 +69,9 @@ public class BaseActivity extends AppCompatActivity
             recreate();
         }
     }
+
+    @Override public void hideTitle() { }
+    @Override public void showTitle() { }
 
     public boolean isRound()
     {

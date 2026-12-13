@@ -192,4 +192,19 @@ public class VideoModel implements Serializable
         @LsonPath("owner.name")
         public String recommendVideoOwnerName;
     }
+
+    /** 一键三连结果。原仓库未提交该类，按 VideoActivity 的调用方式重建。 */
+    @Getter
+    @Setter
+    public static class VideoTripleModel implements Serializable
+    {
+        @LsonPath("like")
+        private boolean like;
+
+        @LsonPath("coin")
+        private int multiply;
+
+        @LsonPath("favorite")
+        private boolean fav;
+    }
 }

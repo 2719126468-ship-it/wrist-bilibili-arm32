@@ -52,6 +52,8 @@
         <activity android:name=".ui.ImgActivity" />
         <activity android:name=".ui.LogsoffActivity" />
         <activity android:name=".ui.FavorVideoActivity" />
+        <activity android:name=".ui.FavorOtherActivity" />
+        <activity android:name=".ui.RankingActivity" />
         <activity android:name=".ui.FavorArticleActivity"/>
         <activity android:name=".ui.UserActivity" />
         <activity android:name=".ui.SueActivity" />
