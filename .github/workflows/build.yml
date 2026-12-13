@@ -2,7 +2,6 @@ name: build-wrist-bilibili-arm32
 
 # 腕上哔哩 arm32 兼容版 GitHub Actions 编译流水线
 # 产物：armeabi-v7a / minSdk 21 的 release APK，可直接安装到 Android 8.1 32 位设备。
-# 关键断言：ABI 必须是 armeabi-v7a、minSdk <= 27、且不含任何 64 位 so。
 
 on:
   push:
@@ -34,11 +33,8 @@ jobs:
         with:
           gradle-version: ${{ env.GRADLE_VERSION }}
 
-      - name: 准备 Android SDK 28/33
-        uses: android-actions/setup-android@v3
-
-      - name: 接受 SDK 许可
-        run: yes | sdkmanager --licenses > /dev/null 2>&1 || true
+      - name: 准备 Android SDK
+        run: bash scripts/ci-android-sdk.sh
 
       - name: 准备签名证书
         env:
@@ -54,14 +50,15 @@ jobs:
         run: |
           APK=$(find app/build/outputs/apk/release -name '*.apk' | head -1)
           echo "APK=$APK"
-          echo "=== badging ==="
-          $ANDROID_SDK_ROOT/build-tools/34.0.0/aapt2 dump badging "$APK" | grep -E "package:|minSdkVersion|native-code|application-label" || true
+          BT=$(find "$ANDROID_SDK_ROOT/build-tools" -name aapt2 | sort -V | tail -1)
+          echo "aapt2=$BT"
+          "$BT" dump badging "$APK" | grep -E "package:|minSdkVersion|native-code|application-label" || true
           echo "=== ABI in lib/ ==="
           unzip -l "$APK" | grep 'lib/' | head -20 || true
-          MINSDK=$($ANDROID_SDK_ROOT/build-tools/34.0.0/aapt2 dump badging "$APK" | grep -oP "minSdkVersion:'\K[0-9]+")
+          MINSDK=$("$BT" dump badging "$APK" | grep -oP "minSdkVersion:'\K[0-9]+")
           echo "minSdk=$MINSDK"
-          test "$MINSDK" -le 27 || { echo "minSdk 太高，32 位旧机装不上"; exit 1; }
-          if unzip -l "$APK" | grep -q 'lib/arm64'; then echo "发现 64 位 so，异常"; exit 1; fi
+          test "$MINSDK" -le 27 || { echo "minSdk 太高"; exit 1; }
+          if unzip -l "$APK" | grep -q 'lib/arm64'; then echo "发现 64 位 so"; exit 1; fi
           echo "ABI 断言通过"
 
       - name: 上传 APK
