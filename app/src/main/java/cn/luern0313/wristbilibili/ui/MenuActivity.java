@@ -128,7 +128,7 @@ public class MenuActivity extends BaseActivity
                     {
                         Looper.prepare();
                         Toast.makeText(getApplicationContext(), "您的登录信息已过期，请注销后重新登录", Toast.LENGTH_LONG).show();
-                        Intent i = new Intent(ctx, LogsOffActivity.class);
+                        Intent i = new Intent(ctx, LogsoffActivity.class);
                         startActivity(i);
                         Looper.loop();
                     }

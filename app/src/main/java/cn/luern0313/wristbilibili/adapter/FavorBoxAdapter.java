@@ -33,6 +33,11 @@ public class FavorBoxAdapter extends BaseAdapter
     private final ArrayList<FavorBoxModel> favList;
     private final ListView listView;
 
+    public FavorBoxAdapter(LayoutInflater inflater, FavorBoxModel boxModel, ListView listView, FavorBoxAdapterListener favorBoxAdapterListener)
+    {
+        this(inflater, new ArrayList<>(boxModel.getBoxModelArrayList()), listView, favorBoxAdapterListener);
+    }
+
     public FavorBoxAdapter(LayoutInflater inflater, ArrayList<FavorBoxModel> favList, ListView listView, FavorBoxAdapterListener favorBoxAdapterListener)
     {
         this.ctx = MyApplication.getContext();

@@ -24,6 +24,15 @@ import cn.luern0313.wristbilibili.widget.LinkSpan;
 
 public class DataProcessUtil
 {
+    public static boolean isInt(String s) { try { Integer.parseInt(s); return true; } catch (Exception e) { return false; } }
+
+    public static Class<?>[] getParameterTypes(Object[] args)
+    {
+        Class<?>[] types = new Class<?>[args.length];
+        for (int i = 0; i < args.length; i++) types[i] = args[i] == null ? Object.class : args[i].getClass();
+        return types;
+    }
+
     public static String getView(int view)
     {
         if(view > 100000000) return view / 10000000 / 10.0 + "亿";

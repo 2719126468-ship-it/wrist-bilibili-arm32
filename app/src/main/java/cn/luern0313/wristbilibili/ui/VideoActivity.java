@@ -38,6 +38,14 @@ import cn.luern0313.wristbilibili.widget.TitleView;
 
 public class VideoActivity extends BaseActivity implements VideoDetailFragment.VideoDetailFragmentListener, TitleView.TitleViewListener
 {
+    public static Intent getActivityIntent(android.content.Context ctx, String aid, String bvid)
+    {
+        Intent i = new Intent(ctx, VideoActivity.class);
+        i.putExtra("aid", aid);
+        i.putExtra("bvid", bvid);
+        return i;
+    }
+
     Context ctx;
     Intent intent;
     LayoutInflater inflater;

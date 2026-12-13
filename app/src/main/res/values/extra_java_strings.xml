@@ -39,6 +39,7 @@
     <string name="tail_reply_toolbar_send_err">tail reply toolbar send err</string>
     <string name="tail_reply_toolbar_send_tip">tail reply toolbar send tip</string>
     <string name="tail_reply_toolbar_total_comment">tail reply toolbar total comment</string>
+    <string name="time_countdown_html">剩余 &lt;b&gt;%1$s&lt;/b&gt;</string>
     <string-array name="animation_timeline_date_empty_array"><item>占位</item></string-array>
     <string-array name="animation_timeline_day_of_week"><item>占位</item></string-array>
     <string-array name="dynamic_filter"><item>占位</item></string-array>

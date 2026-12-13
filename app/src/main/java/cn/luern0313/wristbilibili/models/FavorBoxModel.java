@@ -36,6 +36,22 @@ public class FavorBoxModel
     @LsonPath("videos[0].pic")
     private String img;
 
+    @LsonPath("list")
+    private java.util.ArrayList<BoxModel> boxModelArrayList = new java.util.ArrayList<>();
+
+    /** 收藏夹内“稍后再看/订阅”等快捷项。 */
+    @Getter
+    @Setter
+    public static class BoxModel implements java.io.Serializable
+    {
+        private int mode;
+        private String fid;
+        private String title;
+        private String count;
+        private String img;
+        public BoxModel(int mode) { this.mode = mode; }
+    }
+
     public FavorBoxModel() { }
 
     public FavorBoxModel(int mode)

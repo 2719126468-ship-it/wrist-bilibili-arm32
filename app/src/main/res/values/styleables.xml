@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="CircleButtonView">
+        <attr name="is_checked" />
+        <attr name="is_progress" />
+        <attr name="is_fill_bg" />
+        <attr name="fill_bg_color" />
+        <attr name="name_color" />
+        <attr name="name_default" />
+        <attr name="src_checked" />
+        <attr name="src_unchecked" />
+    </declare-styleable>
+
+    <declare-styleable name="ExceptionHandlerView">
+        <attr name="show_loading" />
+        <attr name="wave_swipe_refresh_view" />
+    </declare-styleable>
+
+    <declare-styleable name="DragSortListView">
+        <attr name="drag_enabled" />
+        <attr name="sort_enabled" />
+        <attr name="drag_start_mode" />
+        <attr name="use_default_controller" />
+        <attr name="float_background_color" />
+        <attr name="drag_handle_id" />
+        <attr name="fling_handle_id" />
+        <attr name="collapsed_height" format="dimension" />
+        <attr name="float_alpha" format="float" />
+        <attr name="slide_shuffle_speed" format="float" />
+        <attr name="drop_animation_duration" format="integer" />
+        <attr name="remove_animation_duration" format="integer" />
+        <attr name="track_drag_sort" format="boolean" />
+        <attr name="drag_scroll_start" format="integer" />
+        <attr name="max_drag_scroll_speed" format="float" />
+        <attr name="remove_enabled" format="boolean" />
+        <attr name="remove_mode" format="enum">
+            <enum name="always" value="0" />
+            <enum name="onDrag" value="1" />
+        </attr>
+        <attr name="click_remove_id" format="reference" />
+    </declare-styleable>
+</resources>
