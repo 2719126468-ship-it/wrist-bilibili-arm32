@@ -3,4 +3,26 @@
     <!-- 补全原工程引用但缺失的自定义属性，避免 AAPT 链接失败 -->
     <attr name="colorLayerBackground" format="color" />
     <attr name="colorMenuIconBackground" format="color" />
+    <attr name="colorBackground" format="color" />
+
+    <!-- 自定义 View 属性 -->
+    <attr name="show_loading" format="boolean" />
+    <attr name="wave_swipe_refresh_view" format="reference" />
+    <attr name="drag_enabled" format="boolean" />
+    <attr name="drag_start_mode" format="enum">
+        <enum name="on_down" value="0" />
+        <enum name="on_long_press" value="1" />
+        <enum name="on_touch_down" value="2" />
+    </attr>
+    <attr name="sort_enabled" format="boolean" />
+    <attr name="float_background_color" format="color" />
+    <attr name="use_default_controller" format="boolean" />
+    <attr name="fill_bg_color" format="color" />
+    <attr name="is_fill_bg" format="boolean" />
+    <attr name="is_progress" format="boolean" />
+    <attr name="name_color" format="color" />
+    <attr name="name_default" format="reference|string" />
+    <attr name="src_checked" format="reference" />
+    <attr name="src_unchecked" format="reference" />
+    <attr name="riv_oval" format="boolean" />
 </resources>
