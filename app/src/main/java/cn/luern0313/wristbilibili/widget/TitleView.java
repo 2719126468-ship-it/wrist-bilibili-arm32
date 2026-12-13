@@ -43,6 +43,7 @@ public class TitleView extends FrameLayout
     {
         if (titleText != null) titleText.setText(title);
     }
+    public void setTitle(String title) { if (titleText != null) titleText.setText(title); }
     public void addTitle(String title)
     {
         String[] nt = new String[titles.length + 1];

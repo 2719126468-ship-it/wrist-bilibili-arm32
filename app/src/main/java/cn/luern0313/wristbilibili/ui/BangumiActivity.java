@@ -1,6 +1,7 @@
 package cn.luern0313.wristbilibili.ui;
 
 import android.content.ComponentName;
+import android.graphics.drawable.AnimationDrawable;
 import android.content.Context;
 import android.content.Intent;
 import android.content.ServiceConnection;

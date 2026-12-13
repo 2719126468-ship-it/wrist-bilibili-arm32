@@ -3,11 +3,22 @@ package cn.luern0313.wristbilibili.models;
 
 import org.jsoup.nodes.Element;
 
+import lombok.Getter;
+import lombok.Setter;
+
 /**
  * 被 luern0313 创建于 2020/3/6.
  */
 public class UnsupportedLinkModel
 {
+    @Getter @Setter
+    public static class UnsupportedLinkConfigModel implements java.io.Serializable
+    {
+        private String url;
+        private String title;
+        private String detail;
+    }
+
     public String title;
     public Element description;
     public Element keywords;

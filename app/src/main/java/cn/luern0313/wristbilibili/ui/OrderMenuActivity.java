@@ -6,7 +6,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 
-import com.mobeta.android.dslv.DragSortListView;
+import cn.luern0313.wristbilibili.widget.dslv.DragSortListView;
 
 import cn.luern0313.wristbilibili.R;
 import cn.luern0313.wristbilibili.adapter.MenuAdapter;

@@ -23,6 +23,12 @@ public class ImageTaskUtil extends AsyncTask<String, Void, BitmapDrawable>
     private final Resources listViewResources;
     private final int width;
     private final boolean isImgActivity;
+    private ImageTaskDownloadedListener downloadedListener;
+
+    public interface ImageTaskDownloadedListener
+    {
+        void onDownloaded(String url, BitmapDrawable bitmapDrawable);
+    }
 
     public ImageTaskUtil(View view)
     {
@@ -41,6 +47,12 @@ public class ImageTaskUtil extends AsyncTask<String, Void, BitmapDrawable>
         this.listViewResources = view.getResources();
         this.width = width;
         this.isImgActivity = isImgActivity;
+    }
+
+    public ImageTaskUtil(View view, int width, ImageTaskDownloadedListener listener)
+    {
+        this(view, width, true);
+        this.downloadedListener = listener;
     }
 
     @Override
@@ -78,5 +90,7 @@ public class ImageTaskUtil extends AsyncTask<String, Void, BitmapDrawable>
         }
         if(iv != null && result != null)
             iv.setImageDrawable(result);
+        if(downloadedListener != null && result != null)
+            downloadedListener.onDownloaded(imageUrl, result);
     }
 }
