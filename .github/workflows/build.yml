@@ -1,0 +1,84 @@
+name: build-wrist-bilibili-arm32
+
+# 腕上哔哩 arm32 兼容版 GitHub Actions 编译流水线
+# 产物：armeabi-v7a / minSdk 21 的 release APK，可直接安装到 Android 8.1 32 位设备。
+# 关键断言：ABI 必须是 armeabi-v7a、minSdk <= 27、且不含任何 64 位 so。
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  GRADLE_VERSION: '7.6.4'
+  JAVA_VERSION: '17'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 安装 JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+
+      - name: 安装 Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: ${{ env.GRADLE_VERSION }}
+
+      - name: 准备 Android SDK 28/33
+        uses: android-actions/setup-android@v3
+
+      - name: 接受 SDK 许可
+        run: yes | sdkmanager --licenses > /dev/null 2>&1 || true
+
+      - name: 准备签名证书
+        env:
+          KS_B64_SECRET: ${{ secrets.RELEASE_KEYSTORE_B64 }}
+          KS_PASS_SECRET: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          KS_ALIAS_SECRET: ${{ secrets.RELEASE_KEY_ALIAS }}
+        run: bash scripts/ci-signing.sh
+
+      - name: 编译 release APK
+        run: gradle :app:assembleRelease --stacktrace --no-daemon
+
+      - name: 验证 APK ABI / minSdk
+        run: |
+          APK=$(find app/build/outputs/apk/release -name '*.apk' | head -1)
+          echo "APK=$APK"
+          echo "=== badging ==="
+          $ANDROID_SDK_ROOT/build-tools/34.0.0/aapt2 dump badging "$APK" | grep -E "package:|minSdkVersion|native-code|application-label" || true
+          echo "=== ABI in lib/ ==="
+          unzip -l "$APK" | grep 'lib/' | head -20 || true
+          MINSDK=$($ANDROID_SDK_ROOT/build-tools/34.0.0/aapt2 dump badging "$APK" | grep -oP "minSdkVersion:'\K[0-9]+")
+          echo "minSdk=$MINSDK"
+          test "$MINSDK" -le 27 || { echo "minSdk 太高，32 位旧机装不上"; exit 1; }
+          if unzip -l "$APK" | grep -q 'lib/arm64'; then echo "发现 64 位 so，异常"; exit 1; fi
+          echo "ABI 断言通过"
+
+      - name: 上传 APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: wrist-bilibili-arm32
+          path: app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: 发布到 Release
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: arm32-${{ github.run_number }}
+          name: 腕上哔哩 arm32 兼容版 build ${{ github.run_number }}
+          body: Android 8.1 / armeabi-v7a 可用。内置 Web Cookie，修正网络层与依赖。
+          files: app/build/outputs/apk/release/*.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -18,6 +18,8 @@ public class MyApplication extends Application
     {
         super.onCreate();
         mContext = getApplicationContext();
+        // 注入内置 B 站凭证（仅首次），让无扫码登录的旧机也能直接访问 API
+        BiliCred.install();
         AppCompatDelegate.setDefaultNightMode(ThemeUtil.getCurrentTheme().isDarkTheme()
                 ? AppCompatDelegate.MODE_NIGHT_YES : AppCompatDelegate.MODE_NIGHT_NO);
 
